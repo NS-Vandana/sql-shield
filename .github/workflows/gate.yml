@@ -1,0 +1,16 @@
+﻿name: SQL-Shield AST Gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  sql-guardrail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install sqlglot
+      - run: python sql_shield.py demo_queries/safe_agent_query.sql --policy policy.json
